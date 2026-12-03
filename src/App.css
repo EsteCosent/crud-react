@@ -182,3 +182,23 @@
     border-right-color: var(--border);
   }
 }
+ .tablero {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.columna {
+  flex: 1;
+  background: #f4f5f7;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}

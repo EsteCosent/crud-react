@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Tarjeta from './components/Tarjeta'
+import Columna from "./components/Columna";
 
 function App() {
   const [tareas, setTareas] = useState([
@@ -10,18 +11,11 @@ function App() {
   ])
 
   return (
-    <div>
-      <h1>
-        Lista de Tareas
-      </h1>
-      <ul>
-        {tareas.map((tarea) => (
-          <li key={tarea.id}>
-            <Tarjeta tarea={tarea} />
-          </li>
-        ))}
-      </ul>
-    </div>
+    <div className="tablero">
+    <Columna titulo="Por hacer" tareas={tareas.filter((t) => t.estado === "por-hacer")} />
+    <Columna titulo="En curso" tareas={tareas.filter((t) => t.estado === "en-curso")} />
+    <Columna titulo="Hecho" tareas={tareas.filter((t) => t.estado === "hecho")} />
+  </div>
   )
 }
 
