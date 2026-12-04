@@ -14,14 +14,17 @@ function App() {
   const nueva = { id: Date.now(), titulo, descripcion, estado: "por-hacer" };
   setTareas([...tareas, nueva]);
   }
+  function borrarTarea(id) {
+  setTareas(tareas.filter((t) => t.id !== id));
+  }
   return (
     <div className="App">
       <h1>Tablero de Tareas</h1>
       <FormularioTarea onAgeregarTarea={agregarTarea} />
     <div className="tablero">
-    <Columna titulo="Por hacer" tareas={tareas.filter((t) => t.estado === "por-hacer")} />
-    <Columna titulo="En curso" tareas={tareas.filter((t) => t.estado === "en-curso")} />
-    <Columna titulo="Hecho" tareas={tareas.filter((t) => t.estado === "hecho")} />
+    <Columna titulo="Por hacer" tareas={tareas.filter((t) => t.estado === "por-hacer")} onBorrar={borrarTarea}/>
+    <Columna titulo="En curso" tareas={tareas.filter((t) => t.estado === "en-curso")} onBorrar={borrarTarea} />
+    <Columna titulo="Hecho" tareas={tareas.filter((t) => t.estado === "hecho")} onBorrar={borrarTarea} />
     </div>
   </div>
   );
