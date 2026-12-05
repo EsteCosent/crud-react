@@ -15,7 +15,7 @@ function FormularioTarea({ onAgeregarTarea }) {
     
       }
       return (
-        <form ClassName="formulario-tarea" onSubmit={manejarEnvio}>
+        <form className="formulario-tarea" onSubmit={manejarEnvio}>
             <input 
                 type="text"
                 placeholder="Titulo"

@@ -17,14 +17,21 @@ function App() {
   function borrarTarea(id) {
   setTareas(tareas.filter((t) => t.id !== id));
   }
+  
+  function moverTarea(id, nuevoEstado) {
+  setTareas(
+    tareas.map((t) => (t.id === id ? { ...t, estado: nuevoEstado } : t))
+  );
+  }
+
   return (
     <div className="App">
       <h1>Tablero de Tareas</h1>
       <FormularioTarea onAgeregarTarea={agregarTarea} />
     <div className="tablero">
-    <Columna titulo="Por hacer" tareas={tareas.filter((t) => t.estado === "por-hacer")} onBorrar={borrarTarea}/>
-    <Columna titulo="En curso" tareas={tareas.filter((t) => t.estado === "en-curso")} onBorrar={borrarTarea} />
-    <Columna titulo="Hecho" tareas={tareas.filter((t) => t.estado === "hecho")} onBorrar={borrarTarea} />
+    <Columna titulo="Por hacer" tareas={tareas.filter((t) => t.estado === "por-hacer")} onBorrar={borrarTarea} onMover={moverTarea} />
+    <Columna titulo="En curso" tareas={tareas.filter((t) => t.estado === "en-curso")} onBorrar={borrarTarea} onMover={moverTarea} />
+    <Columna titulo="Hecho" tareas={tareas.filter((t) => t.estado === "hecho")} onBorrar={borrarTarea} onMover={moverTarea} />
     </div>
   </div>
   );
